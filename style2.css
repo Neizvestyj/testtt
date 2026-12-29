@@ -401,7 +401,7 @@ details summary {
 .grid-header,
 .grid-row {
   display: grid;
-  grid-template-columns: 40px 1fr 1fr;/ номер | вес | повторы / gap: 8px;
+  grid-template-columns: 28px 80px 1fr 1fr;/ номер | вес | повторы / gap: 8px;
   align-items: center;
   padding: 6px 0;
   font-size: 30px;

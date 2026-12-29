@@ -134,7 +134,7 @@ const App = {
         this.status = false
 
         alert("Ошибка при сохранении");
-        consile.log("Ошибка при созранении", e);
+        console.log("Ошибка при созранении", e);
       }
     },
     del(id) {
@@ -170,6 +170,18 @@ const App = {
 
       // Сохраняем изменения
       this.saveExercise();
+    },
+    delLog(item, exIndex, log, logIndex) {
+      const realSessionIndex = item.exercise.length - 1 - exIndex;   // разворот, как в removeSession
+
+      const realLogIndex = item.exercise[realSessionIndex].logs.indexOf(log);
+
+      if (realLogIndex !== -1) {
+        item.exercise[realSessionIndex].logs.splice(realLogIndex, 1);
+        item.exercise[realSessionIndex].sumReps -= log.reps;
+        item.exercise[realSessionIndex].sumWeight -= log.weight * log.reps;
+        this.saveExercise();
+      }
     },
 
     //toggleDetails(exIndex){
@@ -355,11 +367,12 @@ class="first-details">
 
           <div class="logs-grid">
           <div class="grid-header">
-<div>#</div> <div>Вес</div> <div>Повт.</div>
+          <div>#</div><div>Под.</div> <div>Вес</div> <div>Повт.</div> 
           </div>
         
 <div class="grid-row " v-for="(log, logIndex) in exer.logs.slice().reverse().filter(l=> l.weight != null && l.reps != null)" :key="logIndex">
-      
+<button type="button" @click="delLog(item, exIndex, log, logIndex)">&#10008;</button>
+
             <div>{{ exer.logs.length - logIndex}}</div>
 <div>{{ log.weight }}</div>
 <div>{{ log.reps }}</div>
