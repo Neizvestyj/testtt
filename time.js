@@ -46,14 +46,6 @@ Vue.component('app-timer', {
 
   // Шаблон компонента (теперь это строка, а не отдельный тег <template>)
   template: `
-    <div>
-      <teleport to="#timer-root">
-        <div class="timer-container">
-          <h1 class="time-holder">{{ formattedTime }}</h1>
-<button class="button-time" @click="startTimer">Старт</button>
-<button class="button-time" @click="resetTimer">Сброс</button>
-        </div>
-      </teleport>
-    </div>
+  <div class="timer-container"> <h1 class="time-holder">{{ formattedTime }}</h1> <button class="button-time" @click="startTimer">Старт</button> <button class="button-time" @click="resetTimer">Сброс</button> </div>
   `
 });

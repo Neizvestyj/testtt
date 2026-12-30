@@ -227,19 +227,14 @@ const App = {
   <div>
 
   
-  <teleport to="body">
-  <modal @close="modal=false"
-  @confirm="confirmDel"
-  v-if="modal">
-  </modal>
-  </teleport>
   
+  <modal v-if="modal" @close="modal=false" @confirm="confirmDel"></modal>
   
   </div>
 
-   <div id="timer-root"></div>
-<app-timer />
-
+  
+   <app-timer />
+<div class="timer-container">...</div>
 
 <span class="status" v-if="status">&#128994;
 </span>
@@ -253,6 +248,7 @@ animation="150" :ghost-class="'ghost'" tag="ul" class="list">
 
 <div v-for="item in items" :key="item.id"> 
 <div :class="['accordion', { open: openAccardion === item.id }]" >
+
     <div @click="toggleAccardion(item.id)" class="head">
 
 
